@@ -23,7 +23,7 @@
       href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;1,700&family=Barlow:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="css/styles.css?v=20261221" />
   </head>
   <body>
     <a class="skip" href="#register">Skip to registration</a>
@@ -83,14 +83,25 @@
 
       <section class="road" aria-label="Mumbai Coastal Road">
         <div class="road-media" data-parallax="0.28">
-          <img
-            src="images/header.png"
-            alt="Aerial view of the Mumbai Coastal Road and the skyline."
-          />
+          <picture>
+            <!-- Desktop / tablet: wide illustration. Phone: tall illustration below. -->
+            <source
+              media="(min-width: 768px)"
+              srcset="images/coastal-road-desktop.jpg"
+              width="1600"
+              height="665"
+            />
+            <img
+              src="images/coastal-road-mobile.jpg"
+              width="800"
+              height="1250"
+              alt="Illustration of runners on the Mumbai Coastal Road at sunrise, between the city skyline and the sea."
+            />
+          </picture>
         </div>
       </section>
     </main>
 
-    <script src="js/main.js"></script>
+    <script src="js/main.js?v=20261221"></script>
   </body>
 </html>
