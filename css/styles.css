@@ -200,14 +200,15 @@ h1 span {
     row-gap: 1.6rem;
   }
 
+  /* Block + auto margins (not flex) so Safari can't stretch the logo out of shape. */
   .sponsor--lead {
     flex: 0 0 100%;
-    display: flex;
-    justify-content: center;
   }
 
   .sponsor--lead img {
-    width: min(400px, 100%);
+    width: 400px;
+    max-width: 100%;
+    margin: 0 auto;
   }
 
   .sponsor:nth-child(2) {
@@ -219,7 +220,8 @@ h1 span {
 @media (max-width: 640px) {
   .sponsor-list {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    /* minmax(0, …) stops Safari from widening columns to the images' full size. */
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1.4rem 1rem;
   }
 
@@ -234,14 +236,32 @@ h1 span {
   }
 
   .sponsor--lead img {
-    width: min(320px, 100%);
+    width: 320px;
   }
 
   /* Same scale for every partner (based on its real width), so labels match in size. */
   .sponsor:not(.sponsor--lead) img {
-    width: min(100%, calc(var(--w) * 0.47px));
+    width: calc(var(--w) * 0.47px);
+    max-width: 100%;
     margin: 0 auto;
   }
+}
+
+/* Show the whole illustration, uncropped, edge to edge, on every screen
+   (wide picture on desktop, tall picture on phones — chosen in index.html). */
+.road {
+  height: auto;
+  min-height: 0;
+  background: none;
+}
+
+.road-media {
+  position: static;
+  transform: none !important; /* no parallax: the full picture is always visible */
+}
+
+.road-media img {
+  height: auto;
 }
 
 #register {
