@@ -151,6 +151,99 @@ h1 span {
   object-position: center 42%;
 }
 
+.sponsors {
+  padding: clamp(2rem, 5vw, 3.2rem) var(--gutter);
+  background: white;
+  text-align: center;
+}
+
+.sponsors h2 {
+  margin: 0 0 1.4rem;
+  font-family: "Barlow Condensed", Impact, sans-serif;
+  font-size: clamp(1.6rem, 3.6vw, 2.2rem);
+  font-weight: 700;
+  font-style: italic;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+/* Desktop: one row; each logo's share of the row matches its real width. */
+.sponsor-list {
+  display: flex;
+  align-items: stretch;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+.sponsor {
+  flex: var(--w) 1 0;
+  min-width: 0;
+  padding: 0 0.6rem;
+}
+
+.sponsor + .sponsor {
+  border-left: 1px solid #c4c9ce;
+}
+
+.sponsor img {
+  width: 100%;
+  height: auto;
+}
+
+/* Tablet: two rows — presenting sponsor on its own, partners below. */
+@media (max-width: 900px) {
+  .sponsor-list {
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: 1.6rem;
+  }
+
+  .sponsor--lead {
+    flex: 0 0 100%;
+    display: flex;
+    justify-content: center;
+  }
+
+  .sponsor--lead img {
+    width: min(400px, 100%);
+  }
+
+  .sponsor:nth-child(2) {
+    border-left: 0;
+  }
+}
+
+/* Phone: presenting sponsor on top, partners in a 2 × 2 grid. */
+@media (max-width: 640px) {
+  .sponsor-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.4rem 1rem;
+  }
+
+  .sponsor,
+  .sponsor + .sponsor {
+    padding: 0;
+    border-left: 0;
+  }
+
+  .sponsor--lead {
+    grid-column: 1 / -1;
+  }
+
+  .sponsor--lead img {
+    width: min(320px, 100%);
+  }
+
+  /* Same scale for every partner (based on its real width), so labels match in size. */
+  .sponsor:not(.sponsor--lead) img {
+    width: min(100%, calc(var(--w) * 0.47px));
+    margin: 0 auto;
+  }
+}
+
 #register {
   scroll-margin-top: 1rem;
 }
