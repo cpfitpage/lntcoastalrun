@@ -166,6 +166,497 @@ h1 span {
   color: white;
 }
 
+/* ---------- FAQ ----------
+   Desktop: intro panel on the left (sticky), questions on the right.
+   Phone: everything stacks. First 5 questions show; the rest sit behind
+   "Show more" (see js/main.js). */
+.faq {
+  padding: clamp(3rem, 7vw, 5.5rem) var(--gutter);
+  background:
+    radial-gradient(circle at 0% 0%, rgba(10, 78, 163, 0.08), transparent 45%),
+    linear-gradient(180deg, var(--sky-2), #dcedf8);
+}
+
+.faq-wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 20rem) minmax(0, 1fr);
+  gap: clamp(2rem, 5vw, 4.5rem);
+  max-width: 1100px;
+  margin: 0 auto;
+  align-items: start;
+}
+
+.faq-intro {
+  position: sticky;
+  top: 2rem;
+}
+
+.faq-eyebrow {
+  display: inline-block;
+  margin: 0 0 0.9rem;
+  padding: 0.2rem 0.6rem;
+  background: var(--red);
+  color: white;
+  font-family: "Barlow Condensed", Impact, sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.faq h2 {
+  margin: 0;
+  font-family: "Barlow Condensed", Impact, sans-serif;
+  font-size: clamp(2.3rem, 4.6vw, 3.3rem);
+  font-weight: 700;
+  font-style: italic;
+  line-height: 0.92;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+
+.faq h2 span {
+  display: block;
+  color: var(--blue);
+}
+
+.faq-lead {
+  margin: 1rem 0 0;
+  color: var(--muted);
+}
+
+.faq-help {
+  margin-top: 1.6rem;
+  padding: 1rem 1.1rem;
+  background: white;
+  border-top: 4px solid var(--blue);
+  box-shadow: 0 10px 30px -18px rgba(10, 40, 80, 0.45);
+  font-size: 0.98rem;
+  line-height: 1.5;
+}
+
+.faq-help strong {
+  display: block;
+  margin-bottom: 0.15rem;
+  font-family: "Barlow Condensed", Impact, sans-serif;
+  font-size: 1.2rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.faq-help a {
+  color: var(--blue);
+  font-weight: 600;
+  word-break: break-word;
+}
+
+.btn.faq-cta {
+  min-width: 0;
+  min-height: 3.2rem;
+  margin-top: 1.4rem;
+  font-size: 1.5rem;
+}
+
+/* Question cards */
+.faq-item {
+  margin-bottom: 0.75rem;
+  background: white;
+  box-shadow: 0 1px 0 rgba(10, 40, 80, 0.08);
+  transition: box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.faq-item:hover {
+  box-shadow: 0 12px 28px -18px rgba(10, 40, 80, 0.5);
+}
+
+.faq-item[open] {
+  box-shadow: 0 18px 40px -22px rgba(10, 40, 80, 0.55), inset 4px 0 0 var(--red);
+}
+
+.faq-item summary {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.05rem 1.2rem;
+  cursor: pointer;
+  list-style: none;
+}
+
+.faq-item summary::-webkit-details-marker {
+  display: none; /* hide Safari's default arrow */
+}
+
+.faq-num {
+  flex: none;
+  width: 2.4rem;
+  font-family: "Barlow Condensed", Impact, sans-serif;
+  font-size: 1.75rem;
+  font-weight: 700;
+  font-style: italic;
+  line-height: 1;
+  color: var(--blue);
+  opacity: 0.35;
+  transition: color 0.25s ease, opacity 0.25s ease;
+}
+
+.faq-item[open] .faq-num,
+.faq-item summary:hover .faq-num {
+  color: var(--red);
+  opacity: 1;
+}
+
+.faq-q {
+  flex: 1;
+  font-weight: 600;
+  font-size: 1.08rem;
+  line-height: 1.35;
+}
+
+/* Round plus icon; rotates into a cross when open. */
+.faq-icon {
+  position: relative;
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+  border: 2px solid var(--blue);
+  border-radius: 50%;
+  transition: transform 0.3s ease, background 0.25s ease, border-color 0.25s ease;
+}
+
+.faq-icon::before,
+.faq-icon::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 12px;
+  height: 2px;
+  margin: -1px 0 0 -6px;
+  background: var(--blue);
+  transition: background 0.25s ease;
+}
+
+.faq-icon::after {
+  transform: rotate(90deg);
+}
+
+.faq-item[open] .faq-icon {
+  transform: rotate(135deg);
+  background: var(--red);
+  border-color: var(--red);
+}
+
+.faq-item[open] .faq-icon::before,
+.faq-item[open] .faq-icon::after {
+  background: white;
+}
+
+/* Answers line up under the question text, not the number. */
+.faq-answer {
+  padding: 0 1.4rem 1.4rem calc(1.2rem + 2.4rem + 1rem);
+  color: var(--muted);
+}
+
+.faq-answer p {
+  margin: 0 0 0.75rem;
+}
+
+.faq-answer p:last-child {
+  margin-bottom: 0;
+}
+
+.faq-answer strong {
+  color: var(--ink);
+}
+
+.faq-answer a {
+  color: var(--blue);
+  font-weight: 600;
+}
+
+/* Smooth open/close where the browser supports it (Chrome, Edge). */
+@supports selector(::details-content) {
+  .faq {
+    interpolate-size: allow-keywords;
+  }
+
+  .faq-item::details-content {
+    block-size: 0;
+    overflow: hidden;
+    transition: block-size 0.35s ease, content-visibility 0.35s allow-discrete;
+  }
+
+  .faq-item[open]::details-content {
+    block-size: auto;
+  }
+}
+
+/* Numbered steps */
+.faq-steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.faq-steps li {
+  position: relative;
+  padding-left: 2.3rem;
+  counter-increment: step;
+}
+
+.faq-steps li + li {
+  margin-top: 0.6rem;
+}
+
+.faq-steps li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 50%;
+  background: var(--blue);
+  color: white;
+  font-family: "Barlow Condensed", Impact, sans-serif;
+  font-weight: 700;
+  line-height: 1.6rem;
+  text-align: center;
+}
+
+/* Three small cards: categories, fees and ages */
+.faq-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.faq-cards li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0.9rem 0.9rem 0.8rem;
+  background: var(--sky-2);
+  border-bottom: 3px solid var(--blue);
+}
+
+.faq-cards li:first-child {
+  border-bottom-color: var(--red);
+}
+
+.faq-cards b {
+  font-family: "Barlow Condensed", Impact, sans-serif;
+  font-size: 2rem;
+  font-weight: 700;
+  font-style: italic;
+  line-height: 1;
+  color: var(--ink);
+}
+
+.faq-cards small {
+  margin-left: 0.15rem;
+  font-size: 0.55em;
+  font-style: normal;
+  color: var(--muted);
+}
+
+.faq-cards span {
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--muted);
+}
+
+.faq-cards em {
+  font-style: normal;
+  font-size: 0.85rem;
+}
+
+/* Tick list */
+.faq-checks {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.55rem 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.faq-checks li {
+  position: relative;
+  padding-left: 1.8rem;
+  color: var(--ink);
+}
+
+.faq-checks li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.15rem;
+  width: 1.2rem;
+  height: 1.2rem;
+  border-radius: 50%;
+  background: var(--blue);
+}
+
+.faq-checks li::after {
+  content: "";
+  position: absolute;
+  left: 0.42rem;
+  top: 0.35rem;
+  width: 0.3rem;
+  height: 0.6rem;
+  border: solid white;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+/* Show more / fewer */
+.faq-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 0.75rem;
+  padding: 0.7rem 1.4rem;
+  background: transparent;
+  color: var(--blue);
+  border: 2px solid var(--blue);
+  font-family: "Barlow Condensed", Impact, sans-serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.faq-more::after {
+  content: "";
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-top: -0.25rem;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+  transition: transform 0.25s ease, margin 0.25s ease;
+}
+
+.faq-more[aria-expanded="true"]::after {
+  margin-top: 0.25rem;
+  transform: rotate(-135deg);
+}
+
+.faq-more:hover {
+  background: var(--blue);
+  color: white;
+}
+
+.faq-more[hidden],
+.faq-item[hidden] {
+  display: none;
+}
+
+/* Tablet and phone: heading on top, then the questions, then the
+   "Still have a question?" box at the very end. */
+@media (max-width: 860px) {
+  .faq-wrap {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  /* Let the intro's pieces join the grid so the help box can move below the list. */
+  .faq-intro {
+    display: contents;
+  }
+
+  .faq-eyebrow {
+    justify-self: center;
+  }
+
+  .faq h2,
+  .faq-lead {
+    text-align: center;
+  }
+
+  .faq-main {
+    order: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 2rem;
+  }
+
+  .faq-list {
+    align-self: stretch;
+  }
+
+  .faq-help {
+    order: 2;
+    justify-self: center;
+    width: 100%;
+    max-width: 26rem;
+    margin-top: 2rem;
+    text-align: center;
+  }
+
+  .btn.faq-cta {
+    display: none; /* the big Register button is already at the top of the page */
+  }
+}
+
+@media (max-width: 640px) {
+  .faq-item summary {
+    gap: 0.75rem;
+    padding: 0.95rem 0.9rem;
+  }
+
+  .faq-num {
+    width: 1.9rem;
+    font-size: 1.45rem;
+  }
+
+  .faq-q {
+    font-size: 1rem;
+  }
+
+  .faq-answer {
+    padding: 0 1rem 1.2rem;
+  }
+
+  .faq-cards {
+    gap: 0.45rem;
+  }
+
+  .faq-cards li {
+    padding: 0.7rem 0.6rem;
+  }
+
+  .faq-cards b {
+    font-size: 1.6rem;
+  }
+
+  .faq-cards span {
+    font-size: 0.82rem;
+  }
+
+  .faq-checks {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .faq-item,
+  .faq-item::details-content,
+  .faq-icon,
+  .faq-more::after {
+    transition: none;
+  }
+}
+
 .road {
   position: relative;
   height: 88vh;
