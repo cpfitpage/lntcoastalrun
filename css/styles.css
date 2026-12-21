@@ -103,6 +103,150 @@ h1 span {
   text-transform: uppercase;
 }
 
+/* Hero: coastal road illustration sits at the bottom of the hero, full width.
+   Its top fades out (mask) so the heading and text stay readable;
+   extra bottom padding on .intro leaves the road and sea visible below the buttons. */
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: -1;
+}
+
+/* Fade the picture's top to transparent, so it melts into the sky colour behind it. */
+.hero-bg img {
+  width: 100%;
+  height: auto;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.08) 28%, rgba(0, 0, 0, 0.5) 50%, #000 70%);
+  mask-image: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.08) 28%, rgba(0, 0, 0, 0.5) 50%, #000 70%);
+}
+
+.hero .intro {
+  padding-bottom: clamp(12rem, 24vw, 22rem);
+}
+
+/* Desktop/tablet: the tall picture fills the whole hero (cropped), framed on
+   the flyovers with runners, which land just below the Register button. */
+@media (min-width: 768px) {
+  .hero-bg {
+    top: 0;
+  }
+
+  .hero-bg img {
+    height: 100%;
+    object-fit: cover;
+    object-position: center 80%;
+  }
+
+  /* Soft light glow behind the centre text column, so the intro stays
+     readable while the roads and sea stay vivid at the sides. */
+  .hero-bg::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      ellipse 42% 62% at 50% 42%,
+      rgba(238, 246, 251, 0.92) 0%,
+      rgba(238, 246, 251, 0.7) 55%,
+      rgba(238, 246, 251, 0) 100%
+    );
+  }
+}
+
+/* Desktop/tablet: size the hero by the window's height too, so the headline,
+   logo, Register button and a strip of the picture all fit on one screen
+   (e.g. a 13" laptop shows about 1230 × 700). */
+@media (min-width: 768px) {
+  .hero .intro {
+    width: min(820px, calc(100% - 2 * var(--gutter)));
+    padding-top: clamp(1.5rem, 5vh, 3.5rem);
+    padding-bottom: clamp(9rem, 26vh, 22rem);
+  }
+
+  .hero h1 {
+    font-size: clamp(2.4rem, min(6.4vw, 7.2vh), 4.6rem);
+  }
+
+  .hero .lockup {
+    width: min(640px, 100%, 64vh);
+    margin-top: clamp(0.8rem, 2.2vh, 1.4rem);
+  }
+
+  .hero .lead {
+    max-width: 44rem;
+    color: #2a323b; /* a touch darker: it can sit over the faded skyline */
+    margin-top: clamp(0.7rem, 2vh, 1.3rem);
+  }
+
+  .hero .where {
+    margin-top: clamp(0.9rem, 2.4vh, 1.6rem);
+    padding: clamp(0.55rem, 1.4vh, 0.85rem) 1rem;
+  }
+
+  .hero .btn {
+    margin-top: clamp(0.8rem, 2vh, 1.4rem);
+  }
+
+  .hero .btn--main {
+    min-height: clamp(3.1rem, 6.5vh, 3.8rem);
+    margin-top: clamp(0.5rem, 1.2vh, 0.8rem);
+    font-size: clamp(1.6rem, 3.4vh, 2rem);
+  }
+}
+
+/* Phones: same idea, sized by screen height (svh = the height left after the
+   browser's address bar), so the Register button and a strip of the road
+   show on the first screen. */
+@media (max-width: 767px) {
+  .hero .intro {
+    padding-top: clamp(1rem, 3.5vh, 2.2rem);
+    padding-top: clamp(1rem, 3.5svh, 2.2rem);
+    padding-bottom: clamp(9rem, 30vh, 22rem);
+    padding-bottom: clamp(9rem, 30svh, 22rem);
+  }
+
+  .hero h1 {
+    font-size: clamp(1.9rem, min(10vw, 5.6vh), 2.7rem);
+    font-size: clamp(1.9rem, min(10vw, 5.6svh), 2.7rem);
+  }
+
+  .hero .lockup {
+    width: min(100%, 46vh);
+    width: min(100%, 46svh);
+    margin-top: clamp(0.6rem, 2svh, 1.4rem);
+  }
+
+  .hero .lead {
+    margin-top: clamp(0.6rem, 1.8svh, 1.3rem);
+    color: #2a323b;
+    font-size: 0.93rem;
+    line-height: 1.4;
+  }
+
+  .hero .where {
+    margin-top: clamp(0.7rem, 2svh, 1.6rem);
+    padding: 0.5rem 0.75rem;
+    font-size: clamp(0.98rem, 4.2vw, 1.15rem);
+  }
+
+  .hero .btn {
+    margin-top: clamp(0.6rem, 1.8svh, 1.4rem);
+  }
+
+  .hero .btn--main {
+    min-height: clamp(2.9rem, 6.5svh, 3.8rem);
+    margin-top: 0.5rem;
+    font-size: clamp(1.5rem, 3.6svh, 2rem);
+  }
+}
+
 .where strong {
   display: block;
   font-weight: 700;
@@ -657,26 +801,6 @@ h1 span {
   }
 }
 
-.road {
-  position: relative;
-  height: 88vh;
-  min-height: 520px;
-  overflow: hidden;
-  background: #9ec4dc;
-}
-
-.road-media {
-  position: absolute;
-  inset: -18% 0;
-}
-
-.road-media img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 42%;
-}
-
 .sponsors {
   padding: clamp(2rem, 5vw, 3.2rem) var(--gutter);
   background: white;
@@ -771,23 +895,6 @@ h1 span {
     max-width: 100%;
     margin: 0 auto;
   }
-}
-
-/* Show the whole illustration, uncropped, edge to edge, on every screen
-   (wide picture on desktop, tall picture on phones — chosen in index.html). */
-.road {
-  height: auto;
-  min-height: 0;
-  background: none;
-}
-
-.road-media {
-  position: static;
-  transform: none !important; /* no parallax: the full picture is always visible */
-}
-
-.road-media img {
-  height: auto;
 }
 
 #register {

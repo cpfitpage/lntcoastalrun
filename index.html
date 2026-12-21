@@ -31,12 +31,25 @@
       href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;1,700&family=Barlow:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="css/styles.css?v=20261221.8" />
+    <link rel="stylesheet" href="css/styles.css?v=20261221.12" />
   </head>
   <body>
     <a class="skip" href="#register">Skip to registration</a>
 
     <main>
+      <div class="hero">
+        <!-- Coastal road illustration (flyovers with runners) behind the hero, on every
+             screen size. Its top fades out (see .hero-bg). -->
+        <picture class="hero-bg">
+          <img
+            src="images/coastal-road-mobile.jpg"
+            width="800"
+            height="1250"
+            alt=""
+            fetchpriority="high"
+          />
+        </picture>
+
       <section class="intro">
         <h1>
           <span>Mumbai's</span> coastal road.<br />
@@ -46,6 +59,8 @@
         <img
           class="lockup"
           src="images/transparent.png"
+          width="1891"
+          height="831"
           alt="Larsen &amp; Toubro Coastal Half Marathon, in association with The Times of India"
         />
 
@@ -74,24 +89,25 @@
           >
         </div>
       </section>
+      </div>
 
       <section class="sponsors" aria-labelledby="sponsors-title">
         <h2 id="sponsors-title">Our Sponsors &amp; Partners</h2>
         <ul class="sponsor-list">
           <li class="sponsor sponsor--lead" style="--w: 477">
-            <img src="images/sponsors/lnt.png?v=20261221.8" width="477" height="164" alt="Presenting sponsor: Larsen &amp; Toubro" />
+            <img src="images/sponsors/lnt.png?v=20261221.5" width="477" height="164" alt="Presenting sponsor: Larsen &amp; Toubro" />
           </li>
           <li class="sponsor" style="--w: 270">
-            <img src="images/sponsors/aryan.png?v=20261221.8" width="270" height="164" alt="Zero footprint partner: Aryan" />
+            <img src="images/sponsors/aryan.png?v=20261221.5" width="270" height="164" alt="Zero footprint partner: Aryan" />
           </li>
           <li class="sponsor" style="--w: 256">
-            <img src="images/sponsors/lic.png?v=20261221.8" width="256" height="164" alt="Life insurance partner: LIC (Life Insurance Corporation of India)" />
+            <img src="images/sponsors/lic.png?v=20261221.5" width="256" height="164" alt="Life insurance partner: LIC (Life Insurance Corporation of India)" />
           </li>
           <li class="sponsor" style="--w: 337">
-            <img src="images/sponsors/zynova-shalby.png?v=20261221.8" width="337" height="164" alt="Medical partner: Zynova Shalby Multi-Specialty Hospitals" />
+            <img src="images/sponsors/zynova-shalby.png?v=20261221.5" width="337" height="164" alt="Medical partner: Zynova Shalby Multi-Specialty Hospitals" />
           </li>
           <li class="sponsor" style="--w: 230">
-            <img src="images/sponsors/bisleri.png?v=20261221.8" width="230" height="164" alt="Hydration partner: Bisleri" />
+            <img src="images/sponsors/bisleri.png?v=20261221.5" width="230" height="164" alt="Hydration partner: Bisleri" />
           </li>
         </ul>
       </section>
@@ -270,28 +286,8 @@
           </div>
         </div>
       </section>
-
-      <section class="road" aria-label="Mumbai Coastal Road">
-        <div class="road-media" data-parallax="0.28">
-          <picture>
-            <!-- Desktop / tablet: wide illustration. Phone: tall illustration below. -->
-            <source
-              media="(min-width: 768px)"
-              srcset="images/coastal-road-desktop.jpg"
-              width="1600"
-              height="665"
-            />
-            <img
-              src="images/coastal-road-mobile.jpg"
-              width="800"
-              height="1250"
-              alt="Illustration of runners on the Mumbai Coastal Road at sunrise, between the city skyline and the sea."
-            />
-          </picture>
-        </div>
-      </section>
     </main>
 
-    <script src="js/main.js?v=20261221.8"></script>
+    <script src="js/main.js?v=20261221.12"></script>
   </body>
 </html>
