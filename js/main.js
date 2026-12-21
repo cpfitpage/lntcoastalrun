@@ -25,3 +25,8 @@ if (faqMore && faqExtras.length) {
     if (open && event.detail === 0) faqExtras[0].querySelector("summary").focus();
   });
 }
+
+/* Footer: keep the copyright year current (2026 is the no-JS fallback). */
+document.querySelectorAll(".footer-year").forEach((el) => {
+  el.textContent = String(new Date().getFullYear());
+});
