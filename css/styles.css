@@ -821,7 +821,7 @@ h1 span {
 .sponsor-list {
   display: flex;
   align-items: stretch;
-  max-width: 1100px;
+  max-width: 1320px;
   margin: 0 auto;
   padding: 0;
   list-style: none;
@@ -842,7 +842,7 @@ h1 span {
   height: auto;
 }
 
-/* Tablet: two rows — presenting sponsor on its own, partners below. */
+/* Tablet: presenting sponsor on its own row, partners wrap below at a shared scale. */
 @media (max-width: 900px) {
   .sponsor-list {
     flex-wrap: wrap;
@@ -861,12 +861,17 @@ h1 span {
     margin: 0 auto;
   }
 
-  .sponsor:nth-child(2) {
+  .sponsor:not(.sponsor--lead) {
+    flex: 0 0 auto;
     border-left: 0;
+  }
+
+  .sponsor:not(.sponsor--lead) img {
+    width: calc(var(--w) * 0.7px);
   }
 }
 
-/* Phone: presenting sponsor on top, partners in a 2 × 2 grid. */
+/* Phone: presenting sponsor on top, partners in a two-column grid. */
 @media (max-width: 640px) {
   .sponsor-list {
     display: grid;
@@ -891,9 +896,14 @@ h1 span {
 
   /* Same scale for every partner (based on its real width), so labels match in size. */
   .sponsor:not(.sponsor--lead) img {
-    width: calc(var(--w) * 0.47px);
+    width: calc(var(--w) * 0.6px);
     max-width: 100%;
     margin: 0 auto;
+  }
+
+  /* An odd partner left over at the end sits centred on its own row. */
+  .sponsor:last-child:nth-child(even) {
+    grid-column: 1 / -1;
   }
 }
 
