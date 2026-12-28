@@ -90,19 +90,6 @@ h1 span {
   font-size: 1.05rem;
 }
 
-.where {
-  margin: 1.6rem 0 0;
-  padding: 0.85rem 1rem;
-  background: var(--blue);
-  color: white;
-  font-family: "Barlow Condensed", Impact, sans-serif;
-  font-size: clamp(1.15rem, 2.4vw, 1.45rem);
-  font-weight: 600;
-  letter-spacing: 0.03em;
-  line-height: 1.25;
-  text-transform: uppercase;
-}
-
 /* Hero: coastal road illustration sits at the bottom of the hero, full width.
    Its top fades out (mask) so the heading and text stay readable;
    extra bottom padding on .intro leaves the road and sea visible below the buttons. */
@@ -185,11 +172,6 @@ h1 span {
     margin-top: clamp(0.7rem, 2vh, 1.3rem);
   }
 
-  .hero .where {
-    margin-top: clamp(0.9rem, 2.4vh, 1.6rem);
-    padding: clamp(0.55rem, 1.4vh, 0.85rem) 1rem;
-  }
-
   .hero .btn {
     margin-top: clamp(0.8rem, 2vh, 1.4rem);
   }
@@ -230,12 +212,6 @@ h1 span {
     line-height: 1.4;
   }
 
-  .hero .where {
-    margin-top: clamp(0.7rem, 2svh, 1.6rem);
-    padding: 0.5rem 0.75rem;
-    font-size: clamp(0.98rem, 4.2vw, 1.15rem);
-  }
-
   .hero .btn {
     margin-top: clamp(0.6rem, 1.8svh, 1.4rem);
   }
@@ -247,9 +223,185 @@ h1 span {
   }
 }
 
-.where strong {
-  display: block;
+/* Race ticket: date, address and a tear-off end with the location button.
+   --stub is the size of the tear-off end; the mask cuts the two notches. */
+.ticket {
+  --stub: clamp(13.2rem, 21vw, 14rem);
+  --notch-a: radial-gradient(circle 11px at calc(100% - var(--stub)) 0, transparent 97%, black);
+  --notch-b: radial-gradient(circle 11px at calc(100% - var(--stub)) 100%, transparent 97%, black);
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) var(--stub);
+  margin: clamp(0.9rem, 2.4vh, 1.8rem) 0 0;
+  background: var(--blue);
+  color: white;
+  font-family: "Barlow Condensed", Impact, sans-serif;
+  font-weight: 600;
+  line-height: 1.15;
+  text-align: left;
+  text-decoration: none;
+  -webkit-mask: var(--notch-a) 0 0 / 100% 51% no-repeat, var(--notch-b) 0 100% / 100% 50% no-repeat;
+  mask: var(--notch-a) 0 0 / 100% 51% no-repeat, var(--notch-b) 0 100% / 100% 50% no-repeat;
+}
+
+/* Perforated line between the notches. */
+.ticket::after {
+  content: "";
+  position: absolute;
+  top: 14px;
+  right: var(--stub);
+  bottom: 14px;
+  border-left: 2px dashed rgba(255, 255, 255, 0.55);
+}
+
+/* Inside the ticket, because the mask would cut off an outer outline. */
+.ticket:focus-visible {
+  outline: 3px solid white;
+  outline-offset: -6px;
+}
+
+.ticket-date {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem 1.5rem;
+  border: 3px solid var(--blue);
+  background: white;
+  color: var(--blue);
+  font-size: 1.15rem;
   font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.ticket-date strong {
+  padding-right: 0.06em;
+  color: var(--red);
+  font-size: 5.4rem;
+  font-style: italic;
+  letter-spacing: 0;
+  line-height: 0.88;
+}
+
+.ticket-address {
+  align-self: center;
+  padding: 1.3rem 1.5rem;
+  font-size: 1.3rem;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.ticket-address > * {
+  display: block;
+}
+
+.ticket-address strong {
+  margin-top: 0.3rem;
+  font-size: clamp(1.7rem, 3.7vw, 2.15rem);
+  font-style: italic;
+  line-height: 1;
+}
+
+/* "View location" pill, used on the ticket and the FAQ. */
+.venue-btn,
+.faq-answer .venue-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  min-height: 3.1rem;
+  padding: 0.3rem 0.3rem 0.3rem 1.35rem;
+  border-radius: 99px;
+  background: var(--blue);
+  color: white;
+  font-family: "Barlow Condensed", Impact, sans-serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  line-height: 1;
+  text-decoration: none;
+}
+
+.ticket .venue-btn {
+  place-self: center;
+  background: white;
+  color: var(--blue);
+}
+
+.venue-btn-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background: var(--red);
+  transition: transform 0.2s;
+}
+
+.venue-btn-icon svg {
+  width: 1.2rem;
+  height: 1.2rem;
+  fill: white;
+}
+
+@media (hover: hover) {
+  .ticket:hover .venue-btn-icon,
+  .venue-btn:hover .venue-btn-icon {
+    transform: rotate(45deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .venue-btn-icon {
+    transition: none;
+  }
+}
+
+/* Phones: the tear-off end moves to the bottom. */
+@media (max-width: 767px) {
+  .ticket {
+    --stub: 4.7rem;
+    --notch-a: radial-gradient(circle 9px at 0 calc(100% - var(--stub)), transparent 97%, black);
+    --notch-b: radial-gradient(circle 9px at 100% calc(100% - var(--stub)), transparent 97%, black);
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-rows: auto var(--stub);
+    -webkit-mask: var(--notch-a) 0 0 / 51% 100% no-repeat, var(--notch-b) 100% 0 / 50% 100% no-repeat;
+    mask: var(--notch-a) 0 0 / 51% 100% no-repeat, var(--notch-b) 100% 0 / 50% 100% no-repeat;
+  }
+
+  .ticket::after {
+    top: auto;
+    right: 14px;
+    bottom: var(--stub);
+    left: 14px;
+    border-top: 2px dashed rgba(255, 255, 255, 0.55);
+    border-left: 0;
+  }
+
+  .ticket-date {
+    padding: 0.8rem clamp(0.4rem, 2.4vw, 0.7rem);
+    font-size: clamp(0.85rem, 3.8vw, 0.95rem);
+  }
+
+  .ticket-date strong {
+    font-size: 4rem;
+  }
+
+  .ticket-address {
+    padding: 0.9rem 0.7rem;
+    font-size: clamp(0.86rem, 4.1vw, 1.1rem);
+    letter-spacing: 0;
+  }
+
+  .ticket-address strong {
+    font-size: clamp(1.05rem, 5.7vw, 1.8rem);
+  }
+
+  .ticket .venue-btn {
+    grid-column: 1 / -1;
+  }
 }
 
 .btn {
