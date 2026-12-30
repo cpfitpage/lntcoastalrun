@@ -83,16 +83,8 @@ h1 span {
   margin: 1.4rem auto 0;
 }
 
-.lead {
-  margin: 1.3rem auto 0;
-  max-width: 38rem;
-  color: var(--muted);
-  font-size: 1.05rem;
-}
-
-/* Hero: coastal road illustration sits at the bottom of the hero, full width.
-   Its top fades out (mask) so the heading and text stay readable;
-   extra bottom padding on .intro leaves the road and sea visible below the buttons. */
+/* Hero: laid out like the event poster (logo, headline, line, date, distances)
+   over a washed-out photo of the coastal road that fills the whole hero. */
 .hero {
   position: relative;
   isolation: isolate;
@@ -101,126 +93,64 @@ h1 span {
 
 .hero-bg {
   position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
+  inset: 0;
   z-index: -1;
 }
 
-/* Fade the picture's top to transparent, so it melts into the sky colour behind it. */
 .hero-bg img {
   width: 100%;
-  height: auto;
-  -webkit-mask-image: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.08) 28%, rgba(0, 0, 0, 0.5) 50%, #000 70%);
-  mask-image: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.08) 28%, rgba(0, 0, 0, 0.5) 50%, #000 70%);
+  height: 100%;
+  object-fit: cover;
+  object-position: 58% bottom;
 }
 
+/* Sizes also follow the window's height, so the Register button shows on the first screen. */
 .hero .intro {
-  padding-bottom: clamp(12rem, 24vw, 22rem);
+  width: min(820px, calc(100% - 2 * var(--gutter)));
+  padding-top: clamp(0.6rem, 2.5vh, 2rem);
+  padding-bottom: clamp(2rem, 7vh, 4.5rem);
 }
 
-/* Desktop/tablet: the tall picture fills the whole hero (cropped), framed on
-   the flyovers with runners, which land just below the Register button. */
-@media (min-width: 768px) {
-  .hero-bg {
-    top: 0;
-  }
-
-  .hero-bg img {
-    height: 100%;
-    object-fit: cover;
-    object-position: center 80%;
-  }
-
-  /* Soft light glow behind the centre text column, so the intro stays
-     readable while the roads and sea stay vivid at the sides. */
-  .hero-bg::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(
-      ellipse 42% 62% at 50% 42%,
-      rgba(238, 246, 251, 0.92) 0%,
-      rgba(238, 246, 251, 0.7) 55%,
-      rgba(238, 246, 251, 0) 100%
-    );
-  }
+.hero .lockup {
+  width: min(100%, 27rem, 46vh);
+  margin-top: 0;
 }
 
-/* Desktop/tablet: size the hero by the window's height too, so the headline,
-   logo, Register button and a strip of the picture all fit on one screen
-   (e.g. a 13" laptop shows about 1230 × 700). */
-@media (min-width: 768px) {
-  .hero .intro {
-    width: min(820px, calc(100% - 2 * var(--gutter)));
-    padding-top: clamp(1.5rem, 5vh, 3.5rem);
-    padding-bottom: clamp(9rem, 26vh, 22rem);
-  }
-
-  .hero h1 {
-    font-size: clamp(2.4rem, min(6.4vw, 7.2vh), 4.6rem);
-  }
-
-  .hero .lockup {
-    width: min(640px, 100%, 64vh);
-    margin-top: clamp(0.8rem, 2.2vh, 1.4rem);
-  }
-
-  .hero .lead {
-    max-width: 44rem;
-    color: #2a323b; /* a touch darker: it can sit over the faded skyline */
-    margin-top: clamp(0.7rem, 2vh, 1.3rem);
-  }
-
-  .hero .btn {
-    margin-top: clamp(0.8rem, 2vh, 1.4rem);
-  }
-
-  .hero .btn--main {
-    min-height: clamp(3.1rem, 6.5vh, 3.8rem);
-    margin-top: clamp(0.5rem, 1.2vh, 0.8rem);
-    font-size: clamp(1.6rem, 3.4vh, 2rem);
-  }
+.hero h1 {
+  margin-top: 0.1em;
+  font-size: clamp(1.9rem, min(9.6vw, 8vh), 4.6rem);
+  line-height: 1.02;
 }
 
-/* Phones: same idea, sized by screen height (svh = the height left after the
-   browser's address bar), so the Register button and a strip of the road
-   show on the first screen. */
-@media (max-width: 767px) {
-  .hero .intro {
-    padding-top: clamp(1rem, 3.5vh, 2.2rem);
-    padding-top: clamp(1rem, 3.5svh, 2.2rem);
-    padding-bottom: clamp(9rem, 30vh, 22rem);
-    padding-bottom: clamp(9rem, 30svh, 22rem);
-  }
+/* Date and distances, under the poster's thin black line. */
+.race-facts {
+  width: min(36rem, 100%);
+  margin: clamp(0.6rem, 1.8vh, 1.2rem) auto 0;
+  padding-top: clamp(0.5rem, 1.5vh, 1rem);
+  border-top: 2px solid var(--ink);
+  font-family: "Barlow Condensed", Impact, sans-serif;
+  font-size: clamp(1.5rem, min(6.6vw, 5vh), 2.7rem);
+  font-weight: 600;
+  line-height: 1.15;
+}
 
-  .hero h1 {
-    font-size: clamp(1.9rem, min(10vw, 5.6vh), 2.7rem);
-    font-size: clamp(1.9rem, min(10vw, 5.6svh), 2.7rem);
-  }
+.race-facts > span {
+  display: block;
+}
 
-  .hero .lockup {
-    width: min(100%, 46vh);
-    width: min(100%, 46svh);
-    margin-top: clamp(0.6rem, 2svh, 1.4rem);
-  }
+.race-facts sup {
+  font-size: 0.6em;
+  line-height: 0;
+}
 
-  .hero .lead {
-    margin-top: clamp(0.6rem, 1.8svh, 1.3rem);
-    color: #2a323b;
-    font-size: 0.93rem;
-    line-height: 1.4;
-  }
+.hero .btn {
+  margin-top: clamp(0.6rem, 2vh, 1.4rem);
+}
 
-  .hero .btn {
-    margin-top: clamp(0.6rem, 1.8svh, 1.4rem);
-  }
-
-  .hero .btn--main {
-    min-height: clamp(2.9rem, 6.5svh, 3.8rem);
-    margin-top: 0.5rem;
-    font-size: clamp(1.5rem, 3.6svh, 2rem);
-  }
+.hero .btn--main {
+  min-height: clamp(2.9rem, 6.5vh, 3.8rem);
+  margin-top: clamp(0.5rem, 1.2vh, 0.8rem);
+  font-size: clamp(1.5rem, 3.5vh, 2rem);
 }
 
 /* Race ticket: date, address and a tear-off end with the location button.
@@ -973,7 +903,7 @@ h1 span {
 .sponsor-list {
   display: flex;
   align-items: stretch;
-  max-width: 1320px;
+  max-width: 1480px;
   margin: 0 auto;
   padding: 0;
   list-style: none;
@@ -994,8 +924,8 @@ h1 span {
   height: auto;
 }
 
-/* Tablet: presenting sponsor on its own row, partners wrap below at a shared scale. */
-@media (max-width: 900px) {
+/* Tablet and small laptops: presenting sponsor on its own row, partners wrap below at a shared scale. */
+@media (max-width: 1100px) {
   .sponsor-list {
     flex-wrap: wrap;
     justify-content: center;

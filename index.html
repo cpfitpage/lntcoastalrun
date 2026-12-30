@@ -53,31 +53,27 @@
       href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;1,700&family=Barlow:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="css/styles.css?v=20261228.1" />
+    <link rel="stylesheet" href="css/styles.css?v=20261230.2" />
   </head>
   <body>
     <a class="skip" href="#register">Skip to registration</a>
 
     <main>
       <div class="hero">
-        <!-- Coastal road illustration (flyovers with runners) behind the hero, on every
-             screen size. Its top fades out (see .hero-bg). -->
+        <!-- Washed-out photo of the coastal road behind the hero: a wide picture on
+             desktop/tablet, a tall one on phones. -->
         <picture class="hero-bg">
+          <source media="(min-width: 768px)" srcset="images/hero-coastal-desktop.jpg" width="1973" height="876" />
           <img
-            src="images/coastal-road-mobile.jpg"
-            width="800"
-            height="1250"
+            src="images/hero-coastal-mobile.jpg"
+            width="1072"
+            height="1222"
             alt=""
             fetchpriority="high"
           />
         </picture>
 
       <section class="intro">
-        <h1>
-          <span>Mumbai's</span> coastal road.<br />
-          <span>Mumbai's</span> most iconic run.
-        </h1>
-
         <img
           class="lockup"
           src="images/transparent.png"
@@ -86,11 +82,14 @@
           alt="Larsen &amp; Toubro Coastal Half Marathon, in association with The Times of India"
         />
 
-        <p class="lead">
-          History is calling, and only 5,000 runners will answer. Kick off the
-          New Year racing along Mumbai's coastline, where the open sea meets
-          the city skyline. It's a rare, one-of-a-kind run, and every kilometre
-          is a view worth remembering.
+        <h1>
+          <span>Mumbai’s</span> coastal road<br />
+          <span>Mumbai’s</span> most iconic run
+        </h1>
+
+        <p class="race-facts">
+          <span>3<sup>rd</sup> January, 2027</span>
+          <span>21.1K | 10K | 5K</span>
         </p>
 
         <!-- Race ticket: the whole ticket opens the location link. -->
@@ -134,11 +133,17 @@
           <li class="sponsor sponsor--lead" style="--w: 411">
             <img src="images/sponsors/lnt.png?v=20261225.1" width="411" height="164" alt="Presenting sponsor: Larsen &amp; Toubro" />
           </li>
+          <li class="sponsor" style="--w: 111">
+            <img src="images/sponsors/fit-mumbai.png" width="111" height="164" alt="Supported by: Fit Mumbai" />
+          </li>
           <li class="sponsor" style="--w: 190">
             <img src="images/sponsors/aryan.png?v=20261225.1" width="190" height="164" alt="Zero footprint partner: Aryan" />
           </li>
           <li class="sponsor" style="--w: 185">
             <img src="images/sponsors/lic.png?v=20261225.1" width="185" height="164" alt="Life insurance partner: LIC (Life Insurance Corporation of India)" />
+          </li>
+          <li class="sponsor" style="--w: 229">
+            <img src="images/sponsors/franklin-templeton.png" width="229" height="164" alt="Mutual funds partner: Franklin Templeton" />
           </li>
           <li class="sponsor" style="--w: 258">
             <img src="images/sponsors/zynova-shalby.png?v=20261225.1" width="258" height="164" alt="Medical partner: Zynova Shalby Multi-Specialty Hospitals" />
