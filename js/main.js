@@ -1,4 +1,4 @@
-/* FAQ: show the first 5 questions; "Show more" reveals the rest.
+/* FAQ: show the first 7 questions; "Show more" reveals the rest.
    Without JavaScript every question stays visible. */
 const faqMore = document.querySelector(".faq-more");
 const faqExtras = document.querySelectorAll(".faq-item[data-extra]");

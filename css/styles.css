@@ -388,7 +388,7 @@ h1 span {
 
 /* ---------- FAQ ----------
    Desktop: intro panel on the left (sticky), questions on the right.
-   Phone: everything stacks. First 5 questions show; the rest sit behind
+   Phone: everything stacks. First 7 questions show; the rest sit behind
    "Show more" (see js/main.js). */
 .faq {
   padding: clamp(3rem, 7vw, 5.5rem) var(--gutter);
